@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="INDEXO TECH — Innovating Ideas. Building the Future. We're building something new to help businesses move forward in the digital world." />
+  <meta name="theme-color" content="#001938" />
+  <meta property="og:title" content="INDEXO TECH | Something Innovative Is Coming" />
+  <meta property="og:description" content="We're building something new to help businesses move forward in the digital world. From technology to creativity, we're shaping ideas into meaningful digital experiences." />
+  <meta property="og:type" content="website" />
+
+  <!-- Exact Brand SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22320%20280%201850%201850%22%20fill%3D%22none%22%20stroke-width%3D%22188%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20stroke%3D%22%23fe4f94%22%20d%3D%22M1371%201130H670%22/%3E%3Cpath%20stroke%3D%22%23fccd00%22%20d%3D%22M1371%201130V1832%22/%3E%3Cpath%20stroke%3D%22%233fb8ef%22%20d%3D%22M508%201995L1026%201476%22/%3E%3Cpath%20stroke%3D%22%23001938%22%20d%3D%22M1026%201476L1373%201129%22/%3E%3Cpath%20stroke%3D%22%23fe4f94%22%20d%3D%22M1371%20800V466%22/%3E%3Cpath%20stroke%3D%22%233fb8ef%22%20d%3D%22M1599%20902L1836%20666%22/%3E%3Cpath%20stroke%3D%22%23fccd00%22%20d%3D%22M1698%201130H2032%22/%3E%3C/svg%3E" />
+
+  <title>INDEXO TECH | Something Innovative Is Coming</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts: Instrument Serif (Editorial Display) + DM Sans & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper: #ffffff;
+      --ink: #001938;
+      --soft: #44566f;
+      --word: #141615;
+      --blue: #3fb8ef;
+      --pink: #fe4f94;
+      --yellow: #fccd00;
+      --display: "Instrument Serif", Georgia, serif;
+      --sans: "DM Sans", system-ui, -apple-system, sans-serif;
+      --heading: "Montserrat", system-ui, sans-serif;
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background-color: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Preloader Overlay */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: var(--paper);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #preloader.is-leaving {
+      opacity: 0;
+      transform: scale(1.02);
+      pointer-events: none;
+    }
+
+    #preloader.is-hidden {
+      display: none;
+    }
+
+    .preloader-aura {
+      position: absolute;
+      width: min(560px, 90vw);
+      height: min(560px, 90vw);
+      border-radius: 9999px;
+      background: radial-gradient(
+        circle,
+        rgba(63, 184, 239, 0.12) 0%,
+        rgba(254, 79, 148, 0.08) 42%,
+        rgba(252, 205, 0, 0.06) 68%,
+        rgba(255, 255, 255, 0) 76%
+      );
+      filter: blur(28px);
+      pointer-events: none;
+    }
+
+    .preloader-track {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(0, 25, 56, 0.06);
+    }
+
+    .preloader-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--pink), var(--yellow));
+      transition: width 0.08s linear;
+    }
+
+    /* Gentle sparkle once the logo has formed */
+    .idle .b0 { animation: tw0 3.8s ease-in-out infinite; }
+    .idle .b1 { animation: tw1 3.8s ease-in-out 0.12s infinite; }
+    .idle .b2 { animation: tw2 3.8s ease-in-out 0.24s infinite; }
+
+    @keyframes tw0 {
+      0%, 70%, 100% { transform: translate(0, 0); }
+      82% { transform: translate(0, -34px); }
+    }
+    @keyframes tw1 {
+      0%, 70%, 100% { transform: translate(0, 0); }
+      82% { transform: translate(24px, -24px); }
+    }
+    @keyframes tw2 {
+      0%, 70%, 100% { transform: translate(0, 0); }
+      82% { transform: translate(34px, 0); }
+    }
+
+    /* Logo-Matching Gradient Underline */
+    .logo-gradient-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .logo-gradient-underline::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -3px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), var(--pink), var(--yellow));
+    }
+
+    /* Unified Landing Hero with Luminous Logo-Colored Wave Horizon */
+    .landing-wave-hero {
+      position: relative;
+      background:
+        radial-gradient(ellipse 75% 52% at 18% 54%, rgba(63, 184, 239, 0.30) 0%, transparent 66%),
+        radial-gradient(ellipse 75% 52% at 82% 52%, rgba(254, 79, 148, 0.25) 0%, transparent 66%),
+        radial-gradient(ellipse 84% 54% at 50% 66%, rgba(252, 205, 0, 0.23) 0%, transparent 68%),
+        linear-gradient(
+          180deg,
+          #ffffff 0%,
+          #ffffff 16%,
+          rgba(63, 184, 239, 0.12) 44%,
+          rgba(254, 79, 148, 0.14) 68%,
+          rgba(252, 205, 0, 0.12) 85%,
+          #ffffff 100%
+        );
+      overflow: hidden;
+    }
+
+    /* Contact Section Accent Pill Dot */
+    .contact-heading {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--heading);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .contact-heading::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--c);
+      flex-shrink: 0;
+    }
+
+    .sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .idle * {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white">
+
+  <!-- ===================================================================== -->
+  <!-- 1. LOGO-FORMING PRELOADER OVERLAY                                     -->
+  <!-- ===================================================================== -->
+  <div id="preloader" role="dialog" aria-label="Loading Indexo Tech">
+    <div class="preloader-aura" aria-hidden="true"></div>
+
+    <!-- Center Stage for the Procedural SVG Logo Forming Animation -->
+    <div id="preloader-logo-slot" class="relative z-10 w-[min(460px,84vw)] aspect-[668/318]"></div>
+
+    <!-- Tagline appears as the wordmark settles -->
+    <p
+      id="preloader-caption"
+      class="relative z-10 mt-5 text-xs sm:text-sm font-medium tracking-[0.18em] uppercase text-[#44566f] opacity-0 transition-opacity duration-500 text-center px-4"
+    >
+      Innovating Ideas. Building the Future.
+    </p>
+
+    <!-- Skip Intro Button -->
+    <button
+      id="skip-intro-btn"
+      type="button"
+      class="fixed top-5 right-5 sm:top-7 sm:right-8 z-20 px-3.5 py-1.5 rounded-full text-xs font-medium text-[#44566f] hover:text-[#001938] bg-[#001938]/[0.04] hover:bg-[#001938]/[0.08] transition-colors cursor-pointer"
+    >
+      Skip Intro
+    </button>
+
+    <!-- Bottom Progress Hairline -->
+    <div class="preloader-track" aria-hidden="true">
+      <div id="preloader-fill" class="preloader-fill"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. SINGLE SEAMLESS FULL-BLEED CANVAS                                  -->
+  <!-- ===================================================================== -->
+  <div class="w-full min-h-screen flex flex-col relative bg-white">
+
+    <!-- Minimal Top Header: Crisp Logo + Single 'Get in Touch' Action -->
+    <header class="relative z-20 w-full bg-white">
+      <div class="max-w-[1340px] mx-auto flex items-center justify-between px-6 sm:px-12 md:px-16 pt-7 sm:pt-9 pb-3">
+        <button
+          id="nav-logo-btn"
+          type="button"
+          title="Replay logo animation"
+          aria-label="Indexo Tech — Replay brand animation"
+          class="group inline-flex items-center text-left focus-visible:outline-2 focus-visible:outline-[#3fb8ef] focus-visible:outline-offset-4 rounded-xl cursor-pointer"
+        >
+          <div id="nav-logo-slot" class="w-[140px] sm:w-[172px] md:w-[184px] aspect-[668/318] transition-transform duration-300 group-hover:scale-[1.02]"></div>
+        </button>
+
+        <a
+          href="#contact-footer"
+          class="inline-flex items-center px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#001938] hover:bg-[#0c2c54] text-white text-xs sm:text-sm font-semibold tracking-tight shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
+        >
+          Get in Touch
+        </a>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- 3. UNIFIED LANDING HERO WITH INTEGRATED WAVE HORIZON & WHATSAPP CTA -->
+    <!-- =================================================================== -->
+    <main id="hero-section" class="landing-wave-hero flex-1 flex flex-col justify-center relative w-full px-6 sm:px-12 md:px-16 pt-14 sm:pt-20 md:pt-24 pb-28 sm:pb-36 md:pb-44">
+      <!-- Layered Rolling Wave Contours Integrated Directly into the Landing -->
+      <svg
+        class="pointer-events-none absolute inset-x-0 bottom-0 w-full h-40 sm:h-52 md:h-64"
+        viewBox="0 0 1440 320"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="waveTintOne" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#3fb8ef" stop-opacity="0.30" />
+            <stop offset="50%" stop-color="#fe4f94" stop-opacity="0.26" />
+            <stop offset="100%" stop-color="#fccd00" stop-opacity="0.30" />
+          </linearGradient>
+          <linearGradient id="waveTintTwo" x1="100%" y1="0%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#3fb8ef" stop-opacity="0.22" />
+            <stop offset="55%" stop-color="#ffffff" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#fe4f94" stop-opacity="0.20" />
+          </linearGradient>
+        </defs>
+        <!-- Back Soft Wave -->
+        <path
+          fill="url(#waveTintOne)"
+          d="M0,120 C320,230 580,45 960,145 C1190,205 1340,140 1440,110 L1440,320 L0,320 Z"
+        />
+        <!-- Mid Translucent Wave -->
+        <path
+          fill="url(#waveTintTwo)"
+          d="M0,180 C390,88 720,255 1120,170 C1280,136 1380,166 1440,186 L1440,320 L0,320 Z"
+        />
+        <!-- Foreground Seamless White Wave Blending into Footer -->
+        <path
+          fill="#ffffff"
+          d="M0,232 C360,294 740,170 1130,242 C1290,272 1385,248 1440,230 L1440,320 L0,320 Z"
+        />
+      </svg>
+
+      <div class="relative z-10 max-w-4xl mx-auto text-center">
+        <!-- Large Editorial Serif Headline -->
+        <h1
+          class="font-['Instrument_Serif',Georgia,serif] font-normal text-[#001938] tracking-[-0.02em] leading-[1.02]"
+          style="font-size: clamp(3.2rem, 6.8vw, 5.4rem);"
+        >
+          Something Innovative
+          <span class="block italic">Is Coming.</span>
+        </h1>
+
+        <!-- Clean Subheadline -->
+        <p class="mt-7 sm:mt-8 text-base sm:text-lg md:text-[1.16rem] leading-relaxed text-[#334660] max-w-[58ch] mx-auto">
+          We're building something new to help businesses move forward in the digital world. From technology to creativity, we're shaping ideas into meaningful digital experiences.
+        </p>
+
+        <!-- Secondary Accent Line -->
+        <p class="mt-4 text-sm sm:text-base font-medium text-[#001938]">
+          A new digital experience is on its way.
+          <span class="logo-gradient-underline font-semibold">Stay tuned.</span>
+        </p>
+
+        <!-- Direct WhatsApp 'Connect Us' Action -->
+        <div class="mt-10 sm:mt-12 flex flex-col items-center">
+          <a
+            href="https://wa.me/918089976429?text=Hi%20Indexo%20Tech!%20I%27d%20like%20to%20connect%20with%20you."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group relative inline-flex items-center gap-3 px-8 sm:px-9 py-4 rounded-full bg-[#001938] hover:bg-[#0c2c54] text-white text-sm sm:text-base font-semibold shadow-[0_14px_34px_-10px_rgba(0,25,56,0.4)] hover:shadow-[0_18px_40px_-10px_rgba(63,184,239,0.45)] transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
+          >
+            <!-- WhatsApp Icon -->
+            <svg class="w-5 h-5 text-[#25D366] transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.25h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0 0 19.08 4.92 9.914 9.914 0 0 0 12.031 2zm5.816 14.262c-.246.693-1.434 1.326-1.992 1.408-.508.076-1.15.108-1.855-.117-.428-.136-.977-.318-1.68-.621-2.957-1.277-4.887-4.254-5.035-4.451-.148-.197-1.203-1.602-1.203-3.055 0-1.453.762-2.168 1.031-2.463.27-.295.588-.369.785-.369.197 0 .393.002.565.01.181.009.424-.069.663.506.246.59.836 2.043.91 2.191.074.148.123.32.025.516-.098.197-.148.32-.295.492-.148.172-.31.385-.443.516-.148.148-.301.308-.129.604.172.295.764 1.26 1.64 2.041 1.127 1.004 2.077 1.315 2.372 1.463.295.148.467.123.639-.074.172-.197.738-.861.935-1.156.197-.295.393-.246.664-.148.271.098 1.722.812 2.017.96.295.148.492.221.565.344.074.123.074.713-.172 1.406z"/>
+            </svg>
+            <span>Connect Us</span>
+            <span class="text-white/75 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- 4. STRUCTURED MULTI-COLUMN CONTACT FOOTER                           -->
+    <!-- =================================================================== -->
+    <footer id="contact-footer" class="w-full bg-white px-6 sm:px-12 md:px-16 pt-8 sm:pt-12 pb-14 sm:pb-16">
+      <div class="max-w-[1340px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] gap-10 lg:gap-10">
+
+        <!-- Column 1: Brand -->
+        <div class="flex flex-col justify-between">
+          <div>
+            <div id="footer-logo-slot" class="w-[156px] sm:w-[180px] aspect-[668/318]"></div>
+            <p class="mt-3 text-xs sm:text-[13.5px] font-semibold text-[#001938]">
+              Innovating Ideas. Building the Future.
+            </p>
+            <p class="mt-1 text-xs sm:text-[13px] leading-relaxed text-[#44566f] max-w-[250px]">
+              Shaping ideas into meaningful digital experiences.
+            </p>
+          </div>
+          <p class="mt-6 lg:mt-10 text-xs text-[#44566f]/80">
+            &copy; <span id="year">2026</span> Indexo Tech. All rights reserved.
+          </p>
+        </div>
+
+        <!-- Column 2: Call Us (accented with #fe4f94 pink pill dot) -->
+        <section style="--c: var(--pink)">
+          <h2 class="contact-heading mb-4">Call Us</h2>
+          <ul class="space-y-2.5 text-xs sm:text-[13.5px]">
+            <li class="flex items-center gap-2">
+              <a href="tel:+918089976429" class="font-medium text-[#001938] hover:underline decoration-[#3fb8ef] underline-offset-4 tabular-nums">
+                +91 80899 76429
+              </a>
+              <button
+                class="copy inline-grid place-items-center w-7 h-7 rounded-full text-[#44566f] hover:text-[#001938] hover:bg-[#001938]/[0.06] transition-colors cursor-pointer"
+                type="button"
+                data-copy="+918089976429"
+                aria-label="Copy +91 80899 76429"
+              ></button>
+            </li>
+            <li class="flex items-center gap-2">
+              <a href="tel:+919061374373" class="font-medium text-[#001938] hover:underline decoration-[#3fb8ef] underline-offset-4 tabular-nums">
+                +91 90613 74373
+              </a>
+              <button
+                class="copy inline-grid place-items-center w-7 h-7 rounded-full text-[#44566f] hover:text-[#001938] hover:bg-[#001938]/[0.06] transition-colors cursor-pointer"
+                type="button"
+                data-copy="+919061374373"
+                aria-label="Copy +91 90613 74373"
+              ></button>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Column 3: Email Us (accented with #3fb8ef blue pill dot) -->
+        <section style="--c: var(--blue)">
+          <h2 class="contact-heading mb-4">Email Us</h2>
+          <ul class="space-y-2.5 text-xs sm:text-[13.5px]">
+            <li class="flex items-center gap-2 min-w-0">
+              <a href="mailto:indexotech@gmail.com" class="font-medium text-[#001938] hover:underline decoration-[#3fb8ef] underline-offset-4 break-all">
+                indexotech@gmail.com
+              </a>
+              <button
+                class="copy shrink-0 inline-grid place-items-center w-7 h-7 rounded-full text-[#44566f] hover:text-[#001938] hover:bg-[#001938]/[0.06] transition-colors cursor-pointer"
+                type="button"
+                data-copy="indexotech@gmail.com"
+                aria-label="Copy indexotech@gmail.com"
+              ></button>
+            </li>
+            <li class="flex items-center gap-2 min-w-0">
+              <a href="mailto:indexowebtech@gmail.com" class="font-medium text-[#001938] hover:underline decoration-[#3fb8ef] underline-offset-4 break-all">
+                indexowebtech@gmail.com
+              </a>
+              <button
+                class="copy shrink-0 inline-grid place-items-center w-7 h-7 rounded-full text-[#44566f] hover:text-[#001938] hover:bg-[#001938]/[0.06] transition-colors cursor-pointer"
+                type="button"
+                data-copy="indexowebtech@gmail.com"
+                aria-label="Copy indexowebtech@gmail.com"
+              ></button>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Column 4: Location (accented with #fccd00 yellow pill dot) -->
+        <section style="--c: var(--yellow)">
+          <h2 class="contact-heading mb-4">Location</h2>
+          <address class="not-italic text-xs sm:text-[13.5px] font-medium text-[#001938] leading-relaxed">
+            Velluvamburam, Calicut Road,<br />
+            Malappuram, Keralam 673642
+          </address>
+          <a
+            class="inline-flex items-center gap-1 mt-3 text-xs sm:text-[13px] font-bold text-[#001938] hover:text-[#3fb8ef] transition-colors"
+            href="https://www.google.com/maps/search/?api=1&amp;query=Velluvamburam%2C+Calicut+Road%2C+Malappuram%2C+Kerala+673642"
+            target="_blank"
+            rel="noopener"
+          >
+            <span>Open in Google Maps</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </section>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Accessible Live Region for Screen Readers -->
+  <p class="sr" id="status" role="status" aria-live="polite"></p>
+
+  <!-- Floating Toast Pill -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+    <div class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#001938] text-white text-xs font-medium shadow-lg">
+      <span class="w-2 h-2 rounded-full bg-[#fccd00]"></span>
+      <span id="toast-text">Copied</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. EXACT SVG LOGO FACTORY, ANIMATION ENGINE, NEURAL CANVAS & UX LOGIC -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      /* -------------------------------------------------------------------
+       * 1. REUSABLE EXACT SVG FACTORY
+       * ------------------------------------------------------------------- */
+      function createIndexoLogoSVG(uidPrefix) {
+        const clipId = uidPrefix + '-baseline';
+        const wrapper = document.createElement('div');
+        wrapper.style.width = '100%';
+        wrapper.style.height = '100%';
+        wrapper.innerHTML = `
+<svg viewBox="72 14 668 318" shape-rendering="geometricPrecision" aria-hidden="true" style="display:block;width:100%;height:100%;overflow:visible;">
+  <defs><clipPath id="${clipId}"><rect x="270" y="100" width="480" height="189.5"/></clipPath></defs>
+  <g data-el="mark">
+    <g transform="translate(15.6 -30.5) scale(.1654)" fill="none" stroke-width="188" stroke-linecap="round">
+      <path data-el="arm-l" stroke="#fe4f94" d="M1371 1130L670 1130"/>
+      <path data-el="arm-d" stroke="#fccd00" d="M1371 1130L1371 1832"/>
+      <path data-el="tail" stroke="#3fb8ef" d="M508 1995L1026 1476"/>
+      <path data-el="head" stroke="#001938" d="M1026 1476L1373 1129"/>
+      <path data-el="burst0" class="b0" stroke="#fe4f94" d="M1371 800L1371 466"/>
+      <path data-el="burst1" class="b1" stroke="#3fb8ef" d="M1599 902L1836 666"/>
+      <path data-el="burst2" class="b2" stroke="#fccd00" d="M1698 1130L2032 1130"/>
+      <g data-el="sparks" stroke-width="34"></g>
+    </g>
+  </g>
+  <g fill="#141615" fill-rule="evenodd">
+    <g clip-path="url(#${clipId})">
+      <path class="letter" d="M292.65 286.17C292.10 285.94 292.12 287.40 292.12 252.52L292.12 219.65L292.36 219.36L292.60 219.06L300.78 219.06L308.95 219.06L309.29 219.28L309.62 219.51L309.62 252.48L309.62 285.46L309.30 285.76L308.98 286.06L303.96 286.14C297.65 286.24 292.86 286.25 292.65 286.17Z"/>
+      <path class="letter" d="M321.57 286.19C320.98 285.89 321.00 286.76 321.00 263.31C321.00 240.14 321.02 239.34 321.56 237.31C321.72 236.69 321.92 235.86 322.00 235.45C322.08 235.05 322.34 234.32 322.57 233.83C322.81 233.34 323.00 232.86 323.00 232.75C323.00 232.64 323.19 232.23 323.43 231.83C323.67 231.44 323.89 231.02 323.93 230.90C324.13 230.27 325.92 227.73 327.05 226.46C328.98 224.30 332.91 221.39 334.50 220.94C334.67 220.89 335.07 220.70 335.38 220.53C335.68 220.35 336.39 220.08 336.94 219.93C337.49 219.78 338.27 219.53 338.67 219.38C340.21 218.81 342.11 218.75 357.56 218.75C373.86 218.75 374.71 218.79 376.99 219.56C377.70 219.80 378.38 220.00 378.51 220.00C378.63 220.00 379.09 220.19 379.52 220.42C379.96 220.65 380.54 220.91 380.81 221.00C381.09 221.08 381.48 221.28 381.69 221.43C381.89 221.59 382.32 221.84 382.62 222.00C382.93 222.16 383.37 222.44 383.60 222.64C383.82 222.84 384.06 223.00 384.12 223.00C384.35 223.00 386.23 224.59 387.38 225.76C388.76 227.17 390.45 229.42 391.02 230.61C391.16 230.91 391.44 231.41 391.63 231.72C391.83 232.03 392.02 232.44 392.07 232.65C392.11 232.85 392.31 233.32 392.50 233.69C392.70 234.06 392.92 234.69 393.00 235.09C393.07 235.49 393.28 236.28 393.45 236.84C393.99 238.64 393.99 238.85 394.00 262.70L394.00 285.72L393.78 285.99L393.56 286.26L385.52 286.28L377.47 286.31L377.17 285.96L376.88 285.61L376.87 263.21C376.87 250.16 376.82 240.63 376.76 240.38C376.43 239.14 375.92 238.18 375.14 237.35C374.21 236.36 373.89 236.14 372.62 235.67L371.69 235.31L357.88 235.28L344.06 235.24L342.78 235.64C340.78 236.27 339.43 237.56 338.77 239.48L338.44 240.44L338.38 263.10L338.31 285.77L338.02 286.01C337.86 286.14 337.63 286.25 337.52 286.25C333.24 286.33 321.77 286.28 321.57 286.19Z"/>
+      <path class="letter" d="M426.50 286.67C423.98 286.23 421.66 285.71 421.16 285.46C420.83 285.29 420.37 285.11 420.12 285.06C419.67 284.96 417.20 283.74 416.56 283.29C416.36 283.15 416.01 282.93 415.79 282.80C413.48 281.42 410.46 278.31 408.82 275.62C408.11 274.47 407.14 272.48 406.92 271.75C406.81 271.37 406.59 270.80 406.43 270.48C406.26 270.16 406.07 269.48 405.99 268.98C405.92 268.47 405.73 267.50 405.58 266.81L405.31 265.56L405.31 252.56L405.31 239.56L405.59 238.19C405.74 237.43 405.92 236.36 406.00 235.81C406.08 235.26 406.31 234.45 406.50 234.00C406.69 233.55 406.89 232.99 406.94 232.75C407.04 232.22 408.06 229.98 408.67 228.94C410.44 225.91 412.72 223.49 415.43 221.79C416.23 221.29 418.78 220.00 418.98 220.00C419.06 220.00 419.70 219.81 420.40 219.57C422.44 218.89 422.89 218.88 440.62 218.88C458.18 218.88 458.30 218.88 459.67 219.56C460.16 219.80 460.66 220.00 460.77 220.00C460.88 220.00 461.53 220.37 462.22 220.82C463.47 221.63 463.75 221.70 463.96 221.27C464.02 221.16 464.07 214.61 464.09 206.72C464.12 193.84 464.14 192.35 464.32 192.07C464.52 191.76 465.12 191.33 466.75 190.33C467.27 190.02 467.88 189.62 468.12 189.44C468.37 189.27 468.74 189.03 468.95 188.91C470.04 188.30 470.70 187.89 471.28 187.47C471.63 187.21 471.97 187.00 472.02 187.00C472.11 187.00 472.43 186.80 474.15 185.66C474.38 185.51 474.84 185.24 475.19 185.05C475.53 184.87 475.98 184.58 476.18 184.41C476.38 184.24 476.68 184.05 476.85 183.99C477.02 183.92 477.39 183.71 477.67 183.51C480.35 181.67 481.11 181.37 481.38 182.07C481.46 182.29 481.49 196.78 481.47 223.67L481.44 264.94L481.15 267.00C480.94 268.49 480.75 269.31 480.49 269.94C480.30 270.42 480.08 271.08 480.01 271.40C479.94 271.72 479.66 272.39 479.40 272.90C479.13 273.40 478.88 273.93 478.84 274.06C478.60 274.83 476.52 277.82 475.32 279.12C474.14 280.40 471.04 283.00 470.69 283.00C470.63 283.00 470.33 283.19 470.01 283.41C469.70 283.64 469.24 283.90 469.01 283.98C468.77 284.06 468.32 284.29 468.01 284.49C467.69 284.69 467.18 284.92 466.88 284.99C466.57 285.07 465.95 285.30 465.50 285.50C465.05 285.70 464.18 285.95 463.56 286.05C462.94 286.15 462.07 286.33 461.62 286.46L460.81 286.68L443.81 286.70C434.46 286.71 426.67 286.70 426.50 286.67ZM458.95 269.88C461.29 269.61 463.68 267.47 464.01 265.36C464.09 264.86 464.12 259.95 464.10 252.25L464.06 239.94L463.84 239.44C463.13 237.87 461.59 236.33 460.43 236.01C459.07 235.65 458.15 235.63 443.42 235.62L428.22 235.61L427.27 235.82C426.11 236.08 425.75 236.25 424.91 236.97C423.79 237.93 423.11 239.01 422.88 240.19C422.70 241.18 422.70 264.07 422.88 265.25C423.21 267.31 425.50 269.56 427.60 269.86C428.59 270.01 457.69 270.03 458.95 269.88Z"/>
+      <path class="letter" d="M513.38 286.86C512.72 286.80 511.79 286.63 511.31 286.48C510.83 286.34 509.98 286.12 509.42 285.99C508.85 285.87 508.15 285.64 507.86 285.49C507.57 285.34 507.01 285.11 506.63 284.98C506.25 284.85 505.73 284.60 505.47 284.43C505.22 284.26 504.95 284.12 504.89 284.12C504.83 284.12 504.45 283.91 504.05 283.65C503.64 283.38 503.14 283.06 502.92 282.93C500.62 281.53 497.28 277.97 495.85 275.42C495.66 275.09 495.43 274.67 495.33 274.50C494.80 273.57 494.11 271.96 493.93 271.26C493.82 270.81 493.63 270.25 493.50 270.00C492.73 268.50 492.60 265.70 492.66 252.12C492.71 238.92 492.76 238.06 493.48 236.06C493.68 235.51 493.92 234.79 494.01 234.45C494.10 234.11 494.37 233.44 494.63 232.95C494.88 232.46 495.12 231.95 495.16 231.81C495.27 231.50 496.15 230.00 496.80 229.04C497.84 227.50 500.69 224.58 502.13 223.59C503.91 222.35 505.78 221.29 506.69 221.00C506.96 220.91 507.50 220.68 507.88 220.49C508.27 220.30 508.94 220.08 509.38 220.00C509.83 219.92 510.61 219.73 511.13 219.56C512.79 219.05 514.17 219.00 528.31 219.00C542.52 219.01 544.05 219.05 545.77 219.55C546.36 219.72 547.23 219.95 547.70 220.05C548.18 220.15 548.89 220.40 549.29 220.61C549.70 220.83 550.12 221.00 550.24 221.00C550.36 221.00 550.76 221.18 551.13 221.41C551.51 221.63 551.98 221.89 552.19 221.98C555.02 223.23 558.99 227.06 560.94 230.43C561.14 230.78 561.43 231.24 561.58 231.44C561.72 231.65 561.91 232.04 562.00 232.31C562.08 232.59 562.31 233.09 562.50 233.44C562.69 233.78 562.92 234.37 563.00 234.75C563.09 235.13 563.32 235.87 563.51 236.39C564.09 237.99 564.15 239.16 564.21 250.11C564.24 255.63 564.24 260.29 564.20 260.45C564.16 260.61 564.01 260.80 563.88 260.87C563.71 260.97 555.45 261.00 537.20 261.00C517.12 261.00 510.69 261.03 510.44 261.15C510.01 261.34 509.96 261.60 510.02 263.53L510.07 265.19L510.55 266.06C511.52 267.82 512.48 268.66 514.19 269.23L515.37 269.62L535.44 269.62L555.50 269.62L555.74 269.87C556.07 270.20 556.81 271.81 557.00 272.64C557.09 273.01 557.31 273.65 557.50 274.07C557.69 274.49 557.91 275.14 558.00 275.51C558.09 275.88 558.31 276.50 558.50 276.88C558.69 277.25 558.91 277.87 558.99 278.25C559.07 278.63 559.30 279.30 559.50 279.75C559.70 280.20 559.96 280.93 560.07 281.38C560.18 281.82 560.37 282.36 560.50 282.56C560.63 282.77 560.85 283.38 561.00 283.93C561.14 284.47 561.40 285.15 561.57 285.44C561.95 286.09 561.96 286.55 561.60 286.81C561.35 286.98 558.92 287.00 537.94 286.98C525.08 286.97 514.03 286.92 513.38 286.86ZM546.71 246.71C546.98 246.45 547.11 242.15 546.88 240.93C546.71 240.01 545.98 238.49 545.40 237.85C544.89 237.28 543.49 236.32 542.85 236.09C542.32 235.90 515.84 235.80 514.66 235.99C513.15 236.22 511.59 237.46 510.62 239.19L510.06 240.19L510.02 243.33L509.98 246.47L510.32 246.74L510.66 247.00L528.58 246.97L546.49 246.94L546.71 246.71Z"/>
+      <path class="letter" d="M674.19 286.11C670.28 286.03 669.16 285.92 668.26 285.55C668.02 285.45 667.38 285.25 666.82 285.11C665.18 284.69 662.67 283.45 660.62 282.04C658.20 280.38 655.15 277.13 653.97 274.97C653.79 274.62 653.55 274.25 653.45 274.14C653.35 274.03 653.16 273.66 653.02 273.31C652.88 272.97 652.63 272.43 652.46 272.12C652.29 271.82 652.05 271.20 651.94 270.75C651.82 270.30 651.60 269.63 651.44 269.25C651.28 268.87 651.12 268.31 651.08 268.00C650.59 264.29 650.60 264.49 650.59 252.31L650.58 240.44L650.86 238.19C651.08 236.48 651.23 235.74 651.49 235.12C651.68 234.68 651.90 234.03 651.99 233.69C652.07 233.34 652.31 232.75 652.50 232.38C652.70 232.00 652.98 231.43 653.12 231.12C654.02 229.16 656.36 226.05 658.12 224.47C658.98 223.70 660.97 222.20 661.50 221.93C661.74 221.81 662.11 221.58 662.32 221.42C662.53 221.26 662.93 221.05 663.22 220.95C663.50 220.85 663.94 220.63 664.21 220.46C664.47 220.29 665.02 220.05 665.43 219.94C665.84 219.82 666.40 219.61 666.68 219.47C667.21 219.20 670.46 218.57 672.31 218.37C673.89 218.21 705.80 218.21 707.56 218.38C708.32 218.45 709.16 218.57 709.42 218.64C709.69 218.71 710.51 218.87 711.24 218.99C712.03 219.13 712.93 219.37 713.46 219.61C713.95 219.82 714.43 220.00 714.51 220.00C714.74 220.00 717.30 221.31 718.26 221.92C720.38 223.26 722.83 225.46 724.14 227.19C724.94 228.25 726.12 230.01 726.12 230.15C726.12 230.21 726.29 230.50 726.48 230.79C726.68 231.08 726.91 231.54 727.00 231.81C727.09 232.09 727.29 232.54 727.45 232.82C727.62 233.10 727.86 233.77 728.00 234.30C728.13 234.83 728.38 235.65 728.55 236.11C729.07 237.57 729.12 238.95 729.12 252.09C729.13 265.62 729.08 266.92 728.49 268.62C728.30 269.21 728.07 269.96 728.00 270.30C727.69 271.73 725.81 275.24 724.31 277.18C723.26 278.55 720.45 281.22 719.31 281.94C719.10 282.07 718.74 282.32 718.50 282.51C718.26 282.69 717.47 283.14 716.75 283.50C716.03 283.86 715.13 284.31 714.75 284.50C714.37 284.69 713.87 284.89 713.62 284.94C713.38 284.99 712.58 285.22 711.83 285.45C710.88 285.75 710.05 285.91 709.02 286.00C707.34 286.14 680.25 286.23 674.19 286.11ZM706.20 269.37C707.92 269.16 708.58 268.93 709.42 268.26C710.52 267.38 710.78 267.07 711.39 265.89L711.94 264.84L711.94 252.27L711.94 239.69L711.36 238.56C710.60 237.10 709.84 236.38 708.25 235.62L707.06 235.06L691.00 235.03C682.17 235.02 674.34 235.05 673.62 235.11L672.30 235.22L671.31 235.75C669.62 236.64 668.23 238.37 668.06 239.80C668.02 240.15 668.00 246.01 668.02 252.81L668.06 265.19L668.68 266.23C669.82 268.18 671.18 269.08 673.41 269.37C674.58 269.52 704.99 269.53 706.20 269.37Z"/>
+    </g>
+    <path data-el="gx" fill="#3fb8ef" d="M574.91 286.40L571.38 286.37L571.19 286.08C571.08 285.91 571.03 285.68 571.08 285.55C571.25 285.08 573.26 282.44 574.31 281.31C574.76 280.83 575.34 280.17 575.59 279.84C575.85 279.51 576.48 278.74 577.00 278.13C577.52 277.52 578.39 276.45 578.94 275.74C579.49 275.04 580.22 274.14 580.57 273.76C580.92 273.38 581.59 272.56 582.06 271.94C582.54 271.32 583.18 270.53 583.49 270.19C584.01 269.61 584.58 268.91 585.72 267.46C586.47 266.51 588.13 264.52 589.31 263.15C590.24 262.09 593.05 258.65 593.81 257.64C594.04 257.34 594.54 256.73 596.15 254.78C597.85 252.71 597.84 252.57 595.94 250.38C595.49 249.86 594.77 248.99 594.34 248.45C593.91 247.90 593.37 247.22 593.12 246.93C592.88 246.63 592.41 246.04 592.06 245.61C591.72 245.17 591.10 244.45 590.69 244.00C590.27 243.54 589.46 242.58 588.88 241.87C588.30 241.15 587.48 240.17 587.06 239.69C586.64 239.21 586.13 238.58 585.93 238.30C585.73 238.01 585.14 237.28 584.62 236.68C583.25 235.08 582.72 234.43 581.85 233.31C581.08 232.32 580.52 231.64 579.56 230.51C579.29 230.18 578.78 229.56 578.44 229.13C578.09 228.70 577.49 227.98 577.10 227.54C576.71 227.10 576.13 226.36 575.83 225.90C575.52 225.43 574.67 224.42 573.94 223.64C573.21 222.86 572.39 221.94 572.12 221.58C571.85 221.23 571.51 220.80 571.37 220.62C570.92 220.07 570.98 219.60 571.54 219.33L572.02 219.10L581.85 219.11C587.26 219.12 591.88 219.17 592.12 219.21C592.62 219.30 593.98 220.59 594.87 221.81C595.17 222.22 595.79 222.98 596.25 223.50C596.70 224.02 597.38 224.83 597.74 225.31C598.61 226.45 599.16 227.14 599.94 228.06C600.93 229.22 602.66 231.39 603.00 231.88C603.16 232.12 603.67 232.74 604.12 233.27C604.57 233.79 605.25 234.60 605.62 235.07C606.00 235.53 606.71 236.37 607.19 236.94C607.67 237.51 608.16 238.09 608.28 238.23C608.62 238.65 609.20 238.59 609.67 238.08C610.65 237.02 611.68 235.83 612.73 234.50C613.36 233.71 614.52 232.28 615.30 231.31C616.08 230.35 617.21 228.94 617.81 228.19C618.41 227.43 619.12 226.59 619.37 226.31C619.63 226.04 620.07 225.50 620.35 225.11C620.63 224.72 621.24 223.99 621.71 223.48C622.18 222.98 622.97 222.02 623.46 221.36C624.38 220.13 624.88 219.64 625.52 219.30C626.05 219.03 646.46 219.09 646.79 219.36C647.23 219.72 646.95 220.16 644.06 223.68C643.24 224.69 642.39 225.73 642.19 225.99C641.98 226.25 641.48 226.86 641.06 227.34C640.65 227.81 639.95 228.68 639.50 229.25C639.05 229.83 637.90 231.21 636.94 232.31C635.98 233.42 634.88 234.74 634.50 235.25C634.13 235.77 633.33 236.74 632.73 237.40C632.12 238.07 630.98 239.42 630.19 240.40C628.77 242.18 627.90 243.22 625.72 245.79C625.09 246.53 624.17 247.67 623.67 248.33C623.17 248.98 622.43 249.89 622.03 250.35C620.27 252.35 620.21 252.56 621.12 253.90C621.74 254.81 621.91 255.03 623.83 257.34C624.40 258.01 625.39 259.21 626.05 260.00C626.71 260.79 627.71 261.99 628.28 262.67C628.85 263.35 629.62 264.31 629.99 264.80C630.73 265.78 635.52 271.58 637.82 274.30C638.24 274.79 638.96 275.69 639.43 276.31C639.90 276.93 640.64 277.80 641.06 278.25C641.49 278.70 642.05 279.37 642.31 279.75C642.79 280.43 642.99 280.67 644.94 282.93C646.56 284.81 646.88 285.25 646.88 285.64C646.88 286.13 646.64 286.22 644.93 286.35C642.78 286.52 627.08 286.45 626.43 286.27C625.72 286.07 624.98 285.51 624.39 284.71C624.12 284.34 623.59 283.68 623.23 283.25C622.86 282.82 622.20 282.03 621.75 281.49C621.30 280.96 620.35 279.83 619.62 278.99C618.90 278.16 618.14 277.26 617.94 277.00C617.73 276.74 616.55 275.32 615.31 273.84C614.08 272.35 612.78 270.79 612.44 270.37C609.98 267.33 609.43 266.75 608.95 266.75C608.65 266.75 607.10 268.36 605.73 270.08C605.30 270.62 604.36 271.76 603.63 272.60C602.91 273.45 602.14 274.35 601.94 274.60C601.73 274.86 600.89 275.85 600.06 276.81C599.23 277.77 598.38 278.79 598.18 279.06C597.62 279.84 596.29 281.45 595.19 282.70C594.64 283.33 593.81 284.29 593.35 284.84C592.77 285.54 592.32 285.94 591.91 286.14L591.31 286.44L584.88 286.44C581.33 286.44 576.85 286.42 574.91 286.40Z"/>
+    <path data-el="dot" fill="#3fb8ef" d="M299.06 211.80C296.84 211.50 295.27 211.05 294.39 210.45C294.14 210.29 293.68 210.00 293.38 209.81C291.71 208.78 290.61 207.26 289.73 204.75L289.19 203.19L289.20 201.56L289.22 199.94L289.72 198.36C290.06 197.29 290.38 196.56 290.72 196.05C291.44 195.01 294.36 192.16 294.82 192.06C295.02 192.02 295.52 191.88 295.94 191.75C297.20 191.37 298.58 191.22 301.12 191.20L303.56 191.19L305.00 191.55C307.25 192.12 307.36 192.17 308.56 193.27C310.97 195.48 311.76 196.69 312.27 198.93C312.67 200.67 312.72 202.08 312.43 203.19C312.32 203.60 312.15 204.32 312.05 204.80C311.67 206.62 309.74 209.27 308.31 209.92C308.04 210.05 307.62 210.28 307.38 210.45C307.13 210.61 306.23 210.98 305.38 211.27L303.81 211.79L301.62 211.82C300.42 211.84 299.27 211.83 299.06 211.80Z"/>
+    <path data-el="tech" fill="#3fb8ef" d="M624.87 208.95C624.55 208.87 624.13 208.68 623.92 208.53C623.72 208.39 623.26 208.16 622.91 208.03C621.91 207.64 621.17 206.95 620.62 205.87C619.82 204.27 619.73 203.48 619.63 197.25C619.58 193.73 619.50 191.72 619.41 191.56C619.09 190.97 618.80 190.84 617.67 190.80C616.27 190.75 616.01 190.58 615.76 189.56C615.52 188.57 615.71 187.35 616.18 186.89C616.45 186.61 616.62 186.57 617.50 186.54C619.31 186.47 619.58 186.15 619.71 183.93L619.79 182.46L620.13 182.07L620.48 181.69L622.47 181.65L624.46 181.61L624.79 182.00C625.17 182.44 625.16 182.43 625.18 184.27C625.19 186.46 625.29 186.51 628.89 186.51L631.35 186.52L631.64 186.83C632.28 187.50 632.06 190.47 631.36 190.69C631.22 190.74 630.41 190.73 629.56 190.68C627.64 190.57 626.00 190.78 625.51 191.20L625.19 191.48L625.17 196.45L625.14 201.42L625.44 202.34C625.96 203.98 626.59 204.60 628.05 204.86C629.11 205.06 629.61 205.03 630.55 204.74C631.48 204.46 631.57 204.48 632.11 205.19C632.32 205.46 632.62 205.84 632.77 206.02C632.93 206.22 633.06 206.60 633.09 206.97L633.15 207.58L632.75 207.92C632.03 208.52 631.33 208.86 630.50 208.99C629.38 209.17 625.58 209.15 624.87 208.95ZM646.56 208.99C645.67 208.92 645.02 208.79 644.31 208.53C643.76 208.32 643.07 208.12 642.78 208.07C641.63 207.87 638.68 205.50 637.53 203.85C637.31 203.53 636.99 202.91 636.83 202.48C636.66 202.04 636.41 201.46 636.28 201.19C635.61 199.83 635.77 194.65 636.51 193.69C636.56 193.62 636.71 193.28 636.84 192.94C637.40 191.47 639.90 188.76 641.25 188.16C643.19 187.30 643.64 187.13 644.56 186.90C646.72 186.36 647.75 186.22 648.92 186.28C651.37 186.42 655.24 187.77 656.51 188.92C656.82 189.20 657.41 189.72 657.80 190.06C658.83 190.95 659.84 192.50 660.13 193.65C660.25 194.15 660.45 194.90 660.55 195.31C660.86 196.47 660.82 198.37 660.48 198.80C660.01 199.41 660.02 199.41 651.45 199.45C643.24 199.49 642.79 199.51 642.28 199.83C641.52 200.31 642.26 201.85 643.96 203.31C644.64 203.90 644.64 203.90 647.62 204.69C648.05 204.80 648.92 204.87 649.91 204.87L651.51 204.88L652.11 204.57C652.44 204.40 653.06 204.18 653.50 204.06C653.94 203.95 654.54 203.68 654.85 203.47C655.18 203.25 655.63 203.07 655.95 203.03L656.50 202.97L657.62 204.07C659.00 205.42 659.03 205.56 658.09 206.45C657.13 207.36 656.34 207.87 655.47 208.12C655.04 208.24 654.40 208.46 654.05 208.60C652.85 209.08 649.76 209.24 646.56 208.99ZM675.25 209.00C673.84 208.90 671.47 208.13 670.58 207.47C670.36 207.31 670.03 207.11 669.85 207.03C668.89 206.62 666.00 203.51 666.00 202.90C666.00 202.80 665.80 202.30 665.55 201.77L665.09 200.81L664.96 199.20C664.73 196.17 664.95 194.91 666.15 192.42C666.31 192.08 667.86 190.17 668.27 189.78C668.74 189.35 670.13 188.40 670.62 188.18C670.87 188.07 671.26 187.87 671.50 187.73C672.55 187.15 673.07 187.00 675.31 186.62C678.08 186.16 678.49 186.16 681.38 186.75C682.75 187.02 683.45 187.23 683.78 187.44C684.04 187.61 684.54 187.89 684.91 188.05C685.56 188.35 687.37 189.88 687.78 190.49C688.06 190.91 688.06 191.53 687.78 191.77C687.57 191.96 686.48 192.54 685.18 193.17L684.55 193.48L684.04 193.25C683.76 193.13 683.30 192.82 683.02 192.57C682.75 192.32 682.25 191.97 681.92 191.79C681.58 191.62 681.17 191.40 680.99 191.30C680.66 191.13 679.48 190.91 678.23 190.79C677.29 190.70 675.49 190.96 674.91 191.28C674.65 191.42 674.16 191.67 673.81 191.84C673.02 192.23 671.82 193.39 671.44 194.12C670.98 195.02 670.50 197.03 670.50 198.03C670.50 200.95 672.13 203.22 675.00 204.29L676.31 204.79L677.81 204.84C679.42 204.90 679.38 204.91 681.29 204.11C682.04 203.80 682.46 203.52 683.07 202.93C684.27 201.77 684.37 201.77 686.38 202.93C687.81 203.75 688.19 204.28 687.83 204.96C687.62 205.37 686.64 206.33 686.00 206.76C685.76 206.92 685.34 207.23 685.08 207.46C684.81 207.68 684.39 207.93 684.14 208.01C683.89 208.09 683.31 208.32 682.84 208.52C681.56 209.08 678.89 209.24 675.25 209.00ZM693.68 208.89C693.35 208.83 693.12 208.63 692.99 208.29C692.80 207.79 692.81 178.72 693.01 178.41C693.29 177.96 693.69 177.88 695.58 177.88C697.54 177.88 698.07 178.02 698.19 178.56C698.22 178.70 698.29 180.86 698.34 183.36L698.44 187.90L698.73 188.14C699.10 188.43 699.36 188.38 700.75 187.68C702.25 186.94 705.40 186.20 706.75 186.28C707.98 186.36 711.70 187.20 712.11 187.49C712.29 187.61 712.72 187.86 713.06 188.04C714.09 188.57 715.61 190.45 716.16 191.87C716.89 193.78 716.90 193.93 716.97 200.44C717.02 206.68 716.97 208.39 716.69 208.67C716.48 208.87 713.35 209.03 712.46 208.89C712.11 208.83 711.74 208.67 711.58 208.51L711.31 208.24L711.29 202.47C711.27 194.95 711.18 194.24 710.14 192.84C709.73 192.28 709.46 192.07 708.55 191.61L707.46 191.06L705.20 191.06L702.94 191.06L701.74 191.65C698.80 193.08 698.40 194.43 698.37 202.94C698.35 208.24 698.33 208.50 697.85 208.77C697.58 208.92 694.36 209.02 693.68 208.89ZM654.69 195.82C655.26 195.58 655.31 195.42 655.07 194.60C654.79 193.66 653.62 192.20 652.69 191.64C651.71 191.05 649.81 190.49 648.50 190.42L647.44 190.36L646.09 190.80C643.91 191.52 642.48 192.79 641.88 194.56C641.38 196.01 641.28 195.99 648.41 196.00C653.25 196.00 654.33 195.97 654.69 195.82Z"/>
+  </g>
+</svg>`;
+        return wrapper.firstElementChild;
+      }
+
+      /* -------------------------------------------------------------------
+       * 2. LOGO ANIMATION ENGINE
+       * ------------------------------------------------------------------- */
+      function bindLogoAnimator(svg) {
+        const q = (sel) => svg.querySelector(`[data-el="${sel}"]`);
+        const mark = q('mark');
+        const sparkBox = q('sparks');
+        const gx = q('gx');
+        const dot = q('dot');
+        const tech = q('tech');
+        const letters = Array.from(svg.querySelectorAll('.letter'));
+
+        const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+        const inQuad = (t) => t * t;
+        const outCubic = (t) => 1 - Math.pow(1 - t, 3);
+        const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+        const back = (t) => {
+          const c = 1.9;
+          return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2);
+        };
+        const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+        const seg = (el, a, b) => {
+          el.setAttribute('d', 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'L' + b[0].toFixed(1) + ' ' + b[1].toFixed(1));
+        };
+
+        const strokes = [
+          ['tail', [508, 1995], [1026, 1476], 150, 650, inQuad, true],
+          ['head', [1026, 1476], [1373, 1129], 800, 420, outCubic, false],
+          ['arm-l', [1371, 1130], [670, 1130], 1160, 560, outCubic, false],
+          ['arm-d', [1371, 1130], [1371, 1832], 1160, 560, outCubic, false]
+        ];
+
+        const bursts = [
+          ['burst0', [1371, 800], [1371, 466], 1580],
+          ['burst1', [1599, 902], [1836, 666], 1680],
+          ['burst2', [1698, 1130], [2032, 1130], 1780]
+        ];
+
+        const colours = ['#fe4f94', '#3fb8ef', '#fccd00'];
+        const sparks = [-168, -140, -112, -66, -24, 2, 28].map((deg, i) => {
+          const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          p.setAttribute('stroke', colours[i % 3]);
+          p.style.opacity = 0;
+          sparkBox.appendChild(p);
+          return { el: p, a: (deg * Math.PI) / 180, far: i % 2 ? 820 : 930 };
+        });
+
+        const END = 4500;
+        let raf = 0;
+
+        function frame(t) {
+          strokes.forEach((s) => {
+            const el = q(s[0]);
+            const p = clamp((t - s[3]) / s[4]);
+            el.style.opacity = p > 0 ? 1 : 0;
+            el.style.strokeWidth = s[6] ? 188 * clamp(p * 3.5) : 188;
+            seg(el, s[1], mix(s[1], s[2], s[5](p)));
+          });
+
+          bursts.forEach((b) => {
+            const el = q(b[0]);
+            const p = clamp((t - b[3]) / 560);
+            const e = back(p);
+            const o = mix(b[1], b[2], -0.55);
+            el.style.opacity = p > 0 ? 1 : 0;
+            el.style.strokeWidth = 188 * clamp(p * 3);
+            seg(el, mix(o, b[1], e), mix(o, b[2], outCubic(clamp(p * 1.25)) * 0.15 + e * 0.85));
+          });
+
+          const sp = clamp((t - 1700) / 750);
+          const se = outCubic(sp);
+          sparks.forEach((s) => {
+            const r = 420 + (s.far - 420) * se;
+            const len = 170 * (1 - sp);
+            const c = Math.cos(s.a);
+            const n = Math.sin(s.a);
+            s.el.style.opacity = sp > 0 && sp < 1 ? Math.min(1, (1 - sp) * 1.6) : 0;
+            seg(s.el, [1371 + c * r, 1130 + n * r], [1371 + c * (r + len), 1130 + n * (r + len)]);
+          });
+
+          /* mark starts large in the centre, then makes room for the name */
+          const m = inOut(clamp((t - 2350) / 700));
+          const k = 1 + 0.1 * (1 - m);
+          mark.setAttribute(
+            'transform',
+            'translate(' + (225.5 + 180.5 * (1 - m)) + ' ' + 173 + ') scale(' + k + ') translate(-225.5 -173)'
+          );
+
+          letters.forEach((l, i) => {
+            const order = i < 4 ? i : 5; /* leave a beat for the x */
+            const p = clamp((t - 3000 - order * 95) / 520);
+            l.setAttribute('transform', 'translate(0 ' + (118 * (1 - back(p))).toFixed(2) + ')');
+            l.style.opacity = p > 0 ? 1 : 0;
+          });
+
+          const xp = clamp((t - 3500) / 520);
+          const xs = Math.max(0, back(xp));
+          gx.setAttribute(
+            'transform',
+            'translate(609 252.5) rotate(' + -180 * (1 - outCubic(xp)) + ') scale(' + xs + ') translate(-609 -252.5)'
+          );
+          gx.style.opacity = xp > 0 ? 1 : 0;
+
+          const dp = clamp((t - 3750) / 450);
+          const ds = Math.max(0, back(dp));
+          dot.setAttribute(
+            'transform',
+            'translate(300.5 ' + (202 + 34 * (1 - back(dp))) + ') scale(' + ds + ') translate(-300.5 -202)'
+          );
+          dot.style.opacity = dp > 0 ? 1 : 0;
+
+          const tp = outCubic(clamp((t - 3900) / 500));
+          tech.setAttribute('transform', 'translate(' + -28 * (1 - tp) + ' 0)');
+          tech.style.opacity = tp;
+        }
+
+        function play(onProgress, onDone) {
+          cancelAnimationFrame(raf);
+          svg.classList.remove('idle');
+          let t0 = null;
+          frame(0);
+          raf = requestAnimationFrame(function tick(now) {
+            if (t0 === null) t0 = now;
+            const t = now - t0;
+            const clampedT = Math.min(t, END);
+            frame(clampedT);
+            if (onProgress) onProgress(clampedT / END);
+            if (t < END) {
+              raf = requestAnimationFrame(tick);
+            } else {
+              svg.classList.add('idle');
+              if (onDone) onDone();
+            }
+          });
+        }
+
+        function setFormed() {
+          cancelAnimationFrame(raf);
+          frame(END);
+          svg.classList.add('idle');
+        }
+
+        return { play, setFormed, frame };
+      }
+
+      /* -------------------------------------------------------------------
+       * 3. MOUNT SVG INSTANCES (Preloader, Header Navbar, Footer)
+       * ------------------------------------------------------------------- */
+      const preloader = document.getElementById('preloader');
+      const preloaderSlot = document.getElementById('preloader-logo-slot');
+      const preloaderCaption = document.getElementById('preloader-caption');
+      const preloaderFill = document.getElementById('preloader-fill');
+      const skipIntroBtn = document.getElementById('skip-intro-btn');
+
+      const preloaderSvg = createIndexoLogoSVG('preloader');
+      preloaderSlot.appendChild(preloaderSvg);
+      const preloaderAnim = bindLogoAnimator(preloaderSvg);
+
+      const navLogoSlot = document.getElementById('nav-logo-slot');
+      if (navLogoSlot) {
+        const navSvg = createIndexoLogoSVG('nav');
+        navLogoSlot.appendChild(navSvg);
+        const navAnim = bindLogoAnimator(navSvg);
+        navAnim.setFormed();
+      }
+
+      const footerLogoSlot = document.getElementById('footer-logo-slot');
+      if (footerLogoSlot) {
+        const footerSvg = createIndexoLogoSVG('footer');
+        footerLogoSlot.appendChild(footerSvg);
+        const footerAnim = bindLogoAnimator(footerSvg);
+        footerAnim.setFormed();
+      }
+
+      let exitTimeout = null;
+      const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function hidePreloader() {
+        clearTimeout(exitTimeout);
+        preloader.classList.add('is-leaving');
+        setTimeout(() => {
+          preloader.classList.add('is-hidden');
+        }, 760);
+      }
+
+      function runPreloaderIntro() {
+        clearTimeout(exitTimeout);
+        if (prefersReducedMotion) {
+          preloaderAnim.setFormed();
+          preloader.classList.add('is-hidden');
+          return;
+        }
+
+        preloader.classList.remove('is-hidden', 'is-leaving');
+        preloaderCaption.style.opacity = '0';
+        preloaderFill.style.width = '0%';
+
+        setTimeout(() => {
+          preloaderCaption.style.opacity = '1';
+        }, 2350);
+
+        preloaderAnim.play(
+          (ratio) => {
+            preloaderFill.style.width = Math.min(100, ratio * 100).toFixed(1) + '%';
+          },
+          () => {
+            exitTimeout = setTimeout(hidePreloader, 350);
+          }
+        );
+      }
+
+      skipIntroBtn.addEventListener('click', hidePreloader);
+      const navLogoBtn = document.getElementById('nav-logo-btn');
+      if (navLogoBtn) {
+        navLogoBtn.addEventListener('click', runPreloaderIntro);
+      }
+
+      /* Expose frame inspection helper */
+      window.__logoFrame = function (t) {
+        preloaderAnim.frame(t);
+      };
+
+      /* Kick off preloader on load */
+      runPreloaderIntro();
+
+      /* -------------------------------------------------------------------
+       * 4. COPY-TO-CLIPBOARD BUTTONS (Exact UX + iframe fallback)
+       * ------------------------------------------------------------------- */
+      const ICON =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px;"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>';
+      const TICK =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px;"><path d="M5 12l5 5 9-10"/></svg>';
+
+      const status = document.getElementById('status');
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2000);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      document.querySelectorAll('.copy').forEach((btn) => {
+        let timer;
+        btn.innerHTML = ICON;
+        btn.title = 'Copy';
+
+        function markCopied() {
+          btn.innerHTML = TICK;
+          btn.style.color = '#d9a400';
+          status.textContent = 'Copied ' + btn.dataset.copy;
+          showToast('Copied ' + btn.dataset.copy);
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            btn.innerHTML = ICON;
+            btn.style.color = '';
+          }, 1600);
+        }
+
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.copy;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(markCopied, () => {
+              if (fallbackCopy(val)) markCopied();
+            });
+          } else if (fallbackCopy(val)) {
+            markCopied();
+          }
+        });
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
